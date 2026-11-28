@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddSingleton<GameState>();
+builder.Services.AddScoped<GameState>();
 
 var app = builder.Build();
 
