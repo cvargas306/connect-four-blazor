@@ -41,6 +41,26 @@
     }
 </div>
 
+<section class="moves">
+    <h4>Moves (@moves.Count)</h4>
+    @if (moves.Count == 0)
+    {
+        <p class="no-moves">No moves yet. Click an arrow to start.</p>
+    }
+    else
+    {
+        <ol>
+            @foreach (var move in moves)
+            {
+                <li>
+                    <span class="move-dot" style="background-color: var(--player@(move.Player))"></span>
+                    Player @move.Player → column @move.Column
+                </li>
+            }
+        </ol>
+    }
+</section>
+
 @code {
     private string[] pieces = new string[42];
     private string winnerMessage = string.Empty;
@@ -50,13 +70,13 @@
     private string ResetStyle => (winnerMessage == string.Empty) ? "display: none;" : "";
 
     [Parameter]
-public Color BoardColor { get; set; } = ColorTranslator.FromHtml("yellow");
+    public Color BoardColor { get; set; } = ColorTranslator.FromHtml("yellow");
 
-[Parameter]
-public Color Player1Color { get; set; } = ColorTranslator.FromHtml("red");
+    [Parameter]
+    public Color Player1Color { get; set; } = ColorTranslator.FromHtml("red");
 
-[Parameter]
-public Color Player2Color { get; set; } = ColorTranslator.FromHtml("blue");
+    [Parameter]
+    public Color Player2Color { get; set; } = ColorTranslator.FromHtml("blue");
     protected override void OnInitialized()
     {
         State.ResetBoard();
@@ -71,6 +91,7 @@ public Color Player2Color { get; set; } = ColorTranslator.FromHtml("blue");
             var turn = State.CurrentTurn;
             var landingRow = State.PlayPiece(col);
             pieces[turn] = $"player{player} col{col} drop{landingRow}";
+            moves.Add(new Move(turn + 1, player, col + 1));
         }
         catch (ArgumentException ex)
         {
@@ -92,5 +113,9 @@ public Color Player2Color { get; set; } = ColorTranslator.FromHtml("blue");
         winnerMessage = string.Empty;
         errorMessage = string.Empty;
         pieces = new string[42];
+        moves.Clear();
     }
+
+    private record Move(int Number, int Player, int Column);
+    private List<Move> moves = new();
 }

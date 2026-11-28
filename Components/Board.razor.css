@@ -268,3 +268,38 @@ span.container {
 		transform: translateY(20.4em);
 	}
 }
+
+.moves {
+	width: 30em;
+	margin-top: 1em;
+	margin-left: 10px;
+}
+
+.moves h4 {
+	font-size: 1.1em;
+	margin-bottom: 0.5em;
+}
+
+.moves ol {
+	max-height: 12em;
+	overflow-y: auto;
+	padding-left: 2em;
+}
+
+.moves li {
+	margin-bottom: 0.25em;
+}
+
+.move-dot {
+	display: inline-block;
+	width: 0.9em;
+	height: 0.9em;
+	border-radius: 50%;
+	vertical-align: middle;
+	margin-right: 0.4em;
+}
+
+.no-moves {
+	color: #666;
+	font-style: italic;
+}
